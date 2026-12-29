@@ -140,6 +140,32 @@
       background: var(--espresso);
       color: var(--bg-2);
     }
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 36px;
+    }
+    .photo-gallery figure {
+      margin: 0;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .photo-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+    .photo-gallery figcaption {
+      padding: 13px 15px;
+      color: var(--espresso);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
     .btn-nav {
       text-decoration: none;
       border: 1px solid var(--gold);
@@ -231,17 +257,19 @@
       position: relative;
       overflow: hidden;
       min-height: 380px;
-      background: #2c1e16;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(212, 175, 90, 0.22), transparent 42%),
+        linear-gradient(145deg, #342319, #1d130e);
     }
-    .hero-right img {
+    .hero-right > img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      animation: kenBurns 18s ease-in-out infinite alternate;
-    }
-    @keyframes kenBurns {
-      from { transform: scale(1); }
-      to { transform: scale(1.08); }
+      object-fit: contain;
     }
     .hero-caption {
       position: absolute;
@@ -256,7 +284,6 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
     }
-
     /* Secciones generales */
     .container { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
     .reveal {
@@ -414,18 +441,25 @@
       overflow: hidden;
       min-height: 410px;
       box-shadow: var(--shadow);
-      background: #2c1e16;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(212, 175, 90, 0.2), transparent 44%),
+        linear-gradient(145deg, #342319, #1d130e);
     }
     .view-photo-card img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      animation: kenBurns 20s ease-in-out infinite alternate;
     }
     .view-photo-overlay {
       position: absolute;
-      inset: auto 0 0 0;
+      inset: auto 0 0;
       padding: 22px;
+      text-align: center;
       background: linear-gradient(transparent, rgba(24, 16, 12, 0.88));
       color: var(--bg-2);
     }
@@ -485,6 +519,14 @@
     .stars { color: var(--gold-bright); letter-spacing: 2px; }
     .review-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: #FAF6EE; }
     .review-author { font-size: 0.82rem; color: #D8CBB4; margin-top: auto; }
+    .review-empty {
+      width: 100%;
+      padding: 22px;
+      border: 1px solid rgba(212, 175, 90, 0.32);
+      border-radius: 16px;
+      color: #FAF6EE;
+      line-height: 1.6;
+    }
 
     .carousel-bar {
       display: flex;
@@ -543,8 +585,12 @@
 
     @media (max-width: 860px) {
       .hero, .visit-grid, .view-feature, .menu-grid { grid-template-columns: 1fr; }
+      .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .review-slide { flex: 0 0 100%; }
       .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .photo-gallery { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -598,10 +644,7 @@
       </div>
 
       <div class="hero-right">
-        <img
-          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
-          alt="Café y vista clásica"
-        />
+        <img src="assets/fotos/cafe-vista-bellas-artes.png" alt="Café y postre de Finca Don Porfirio frente al Palacio de Bellas Artes" />
         <div class="hero-caption" data-i18n="heroCaption">Una vista para recordar · Bellas Artes</div>
       </div>
     </section>
@@ -618,7 +661,10 @@
 
         <div class="detail-card">
           <div class="eyebrow" data-i18n="cardEyebrow">Finca ※ Don Porfirio</div>
-          <h3 class="serif" style="font-size:2rem;margin-bottom:8px;" data-i18n="cardTitle">Un detalle para tu visita</h3>
+          <h3 class="serif" style="font-size:2rem;margin-bottom:8px;" data-i18n="cardTitle">Información para tu visita</h3>
+          <p style="color:var(--espresso-soft);margin-bottom:8px;" data-i18n="visitWelcome">
+            Hola, bienvenidos a Finca Don Porfirio. Les compartimos información importante para su visita.
+          </p>
 
           <div class="detail-row">
             <div class="detail-icon">⏱</div>
@@ -629,7 +675,7 @@
           <div class="detail-row">
             <div class="detail-icon">✦</div>
             <p data-i18n="ruleBar">
-              Primero te asignamos una mesa; nuestro equipo de meseros te avisará cuando sea tu turno de pasar a la barra con vista a Bellas Artes.
+              Primero se te asignará una mesa. El equipo de meseros tomará tu orden para la barra y te avisará cuándo es tu turno de pasar y sentarte en ella.
             </p>
           </div>
           <div class="eyebrow" style="margin-top:14px;margin-bottom:0;" data-i18n="ruleUsd">
@@ -667,12 +713,12 @@
       <div class="view-feature">
         <div class="view-photo-card">
           <img
-            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80"
-            alt="Vista panorámica con café"
+            src="assets/fotos/panaderia.jpg"
+            alt="Selección de pan y repostería de Finca Don Porfirio"
           />
           <div class="view-photo-overlay">
             <div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright);">Ciudad de México</div>
-            <div class="serif" style="font-size:2rem;" data-i18n="viewOverlay">La vista desde aquí</div>
+            <div class="serif" style="font-size:2rem;" data-i18n="viewOverlay">Panadería de la finca</div>
           </div>
         </div>
 
@@ -685,10 +731,27 @@
         </div>
       </div>
 
+      <div class="eyebrow" data-i18n="galleryEyebrow">Desde nuestra cocina</div>
+      <h3 class="serif" style="font-size:2rem;color:var(--espresso);" data-i18n="galleryTitle">Platillos, postres y pan del día</h3>
+      <div class="photo-gallery">
+        <figure>
+          <img src="assets/fotos/platillo-finca.jpg" alt="Platillo servido en la cafetería Finca Don Porfirio" />
+          <figcaption data-i18n="galleryDish">Un platillo de la finca</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fotos/postre-casa.jpg" alt="Postre preparado en Finca Don Porfirio" />
+          <figcaption data-i18n="galleryDessert">Postres de la casa</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fotos/pan-del-dia.jpg" alt="Canasta con pan del día de Finca Don Porfirio" />
+          <figcaption data-i18n="galleryBread">Pan del día</figcaption>
+        </figure>
+      </div>
+
       <div class="reviews-shell">
         <div class="reviews-top">
           <div>
-            <div class="pill-rating">G <strong data-i18n="ratingBadge">Calificación destacada en Google Maps · 7,000+ reseñas</strong></div>
+            <div class="pill-rating">G <strong data-i18n="ratingBadge">Consulta reseñas y calificación actualizadas en Google Maps</strong></div>
             <h3 class="serif" style="font-size:2rem;margin-top:10px;color:#FAF6EE;" data-i18n="revHeading">
               El café con la vista más icónica de la CDMX
             </h3>
@@ -696,7 +759,7 @@
           <button type="button" class="btn-ghost-light" id="toggleAutoBtn">Auto: ON (5s)</button>
         </div>
 
-        <div class="carousel-viewport" id="reviewCarousel"></div>
+        <div class="carousel-viewport" id="reviewCarousel" aria-live="polite"></div>
 
         <div class="carousel-bar">
           <div class="dots" id="reviewDots"></div>
@@ -872,22 +935,44 @@
 
     const REVIEWS = [
       {
-        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-        author: "Mariana R. · Google Maps",
-        es: "“Vale totalmente la pena esperar tu turno en la barra. El café con la cúpula de Bellas Artes de fondo es espectacular.”",
-        en: "“Worth waiting for your turn at the bar. Coffee with the Bellas Artes dome behind you is unforgettable.”"
+        author: "Beatrix · Google Maps",
+        es: "Lugar con una ubicación y vista privilegiadas, justo enfrente de Bellas Artes. La atención es rápida y el equipo está muy bien organizado para que todos puedan disfrutar de la vista. Son 30 minutos y me parece tiempo razonable para tomar un café y la foto obligada.",
+        en: "A place with a privileged location and views, right across from Bellas Artes. The service is quick, and the team is very well organized so everyone can enjoy the view. Thirty minutes feels reasonable for a coffee and the inevitable photo."
       },
       {
-        img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
-        author: "David L. · Local Guide",
-        es: "“Excelente ambiente y rotación ágil de 30 minutos para que todos alcancen vista a Bellas Artes.”",
-        en: "“Great coffee and unbeatable view of Bellas Artes. The 30-minute bar rotation keeps things moving.”"
+        author: "Jaymini · Google Maps",
+        es: "Si disfrutas el Centro Histórico de la CDMX, esta terraza es perfecta para tomar un buen café y postre y contemplar en todo su esplendor el Palacio de Bellas Artes. Te asignan primero una mesa y después pasas a la barra-mirador, donde está la mejor vista.",
+        en: "If you enjoy Mexico City's Historic Center, this terrace is perfect for a good coffee and dessert while taking in Palacio de Bellas Artes in all its splendor. You are seated at a table first and later move to the viewing bar, where the view is best."
       },
       {
-        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
-        author: "Sofía M. · Google Maps",
-        es: "“Pan dulce recién horneado y bebidas frías ideales después de recorrer el Centro Histórico.”",
-        en: "“Freshly baked pastries and iced drinks—ideal after exploring Historic Center.”"
+        author: "Jona Allende · Google Maps",
+        es: "Te dan media hora empezando cuando llega tu pedido. Me parece un tiempo justo; la fila fue de 5 minutos. La carta es algo limitada, pero todo estuvo muy rico, especialmente los panes.",
+        en: "You get half an hour starting when your order arrives. It felt fair to me, and the line was only five minutes. The menu is somewhat limited, but everything was very tasty, especially the breads."
+      },
+      {
+        author: "Alejandro Opinion · Google Maps",
+        es: "Finca Don Porfirio es un lugar imperdible en Ciudad de México. Tiene una vibra acogedora, una vista espectacular del Palacio de Bellas Artes y un café excelente. Perfecto para disfrutar una pausa.",
+        en: "Finca Don Porfirio is a must-visit in Mexico City. It has a welcoming vibe, a spectacular view of Palacio de Bellas Artes, and excellent coffee. Perfect for enjoying a break."
+      },
+      {
+        author: "Graham Short · Google Maps",
+        es: "La atención es muy organizada: explican que primero te sientas al fondo y tomas tu pedido, y luego te pasan a un lugar en la terraza cuando se desocupa. La vista del Palacio de Bellas Artes es espléndida.",
+        en: "The service is very organized: they explain that you first sit at the back and place your order, then move to the terrace as seats become available. The view of Palacio de Bellas Artes is splendid."
+      },
+      {
+        author: "Miriam Martinez · Google Maps",
+        es: "Solo le doy 3 estrellas por la vista, pero debería ser 1. A pesar de haber poca gente entre semana, tuvimos que ir a pedir varias veces y la atención fue pésima.",
+        en: "I only give it 3 stars for the view, but it could be 1. Even though it was not busy on a weekday, we had to keep going to request service and the attention was poor."
+      },
+      {
+        author: "Nelly Aguilar · Google Maps",
+        es: "La vista es increíble, pero el servicio fue terrible. Antes de entrar explican el tiempo, pero no la dinámica de mesa y barra. Al preguntar si podíamos pasar a la barra, recibimos respuestas muy déspotas.",
+        en: "The view is incredible, but the service was terrible. They explain the time limit before entry, but not the table-and-bar process. When we asked if we could move to the bar, we received very rude answers."
+      },
+      {
+        author: "Gigi A · Google Maps",
+        es: "La comida y las bebidas son mediocres y el servicio es muy lento. Pagas por una vista de 30 minutos al Palacio de Bellas Artes. Además, tardan mucho en preparar la comida y las bebidas.",
+        en: "The food and drinks are mediocre and the service is extremely slow. You are essentially paying for a 30-minute view of Palacio de Bellas Artes, while it takes twice as long to receive the food and drinks."
       }
     ];
 
@@ -901,19 +986,26 @@
         heroCaption: "Una vista para recordar · Bellas Artes",
         visitEyebrow: "Estás en tu casa", visitTitle: "Un momento para <em>disfrutar.</em>",
         visitDesc: "Bienvenidos a Finca Don Porfirio, donde cada taza viene acompañada de un pedacito de la Ciudad de México.",
-        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "Un detalle para tu visita",
+        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "Información para tu visita",
+        visitWelcome: "Hola, bienvenidos a Finca Don Porfirio. Les compartimos información importante para su visita.",
         ruleStay: "Tu estancia máxima es de 30 minutos a partir de que tu orden completa llega a la mesa.",
-        ruleBar: "Primero te asignamos una mesa; nuestro equipo de meseros te avisará cuando sea tu turno de pasar a la barra con vista a Bellas Artes.",
+        ruleBar: "Primero se te asignará una mesa. El equipo de meseros tomará tu orden para la barra y te avisará cuándo es tu turno de pasar y sentarte en ella.",
         ruleUsd: "✦ Se reciben dólares · Dollars are received",
         menuEyebrow: "Hecho para disfrutarse", menuTitle: "El menú de <em>la finca.</em>",
         menuPdf: "Consultar o descargar el menú completo en PDF ↗",
         listEyebrow: "Tu lista personal", listTitle: "Tus antojos para después",
         listNote: "Guarda tus favoritos durante esta visita. Esta lista es de referencia y no envía un pedido automático.",
-        viewOverlay: "La vista desde aquí", viewEyebrow: "Una mesa con vista",
-        viewTitle: "El café sabe mejor <em>con esta vista.</em>",
-        viewDesc: "La cúpula de Bellas Artes, una taza entre las manos y la ciudad a tus pies. Hay momentos que merecen compartirse.",
-        ratingBadge: "Calificación destacada en Google Maps · 7,000+ reseñas",
+        viewOverlay: "Panadería de la finca", viewEyebrow: "De nuestra cocina",
+        viewTitle: "Pan y café, hechos para <em>disfrutarse.</em>",
+        viewDesc: "Descubre el pan del día, los postres y las bebidas de la finca, preparados para acompañar tu visita.",
+        galleryEyebrow: "Desde nuestra cocina",
+        galleryTitle: "Platillos, postres y pan del día",
+        galleryDish: "Un platillo de la finca",
+        galleryDessert: "Postres de la casa",
+        galleryBread: "Pan del día",
+        ratingBadge: "Consulta reseñas y calificación actualizadas en Google Maps",
         revHeading: "El café con la vista más icónica de la CDMX",
+        reviewsEmpty: "Aún no hay reseñas añadidas a esta galería. Consulta las opiniones actuales o comparte la tuya en Google Maps.",
         swipeHint: "Desliza con el dedo o usa los puntos",
         addReviewBtn: "Añadir tu reseña en Google Maps ↗",
         directionsBtn: "Cómo llegar en Google Maps ↗"
@@ -927,19 +1019,26 @@
         heroCaption: "A view to remember · Bellas Artes",
         visitEyebrow: "Make yourself at home", visitTitle: "A moment to <em>enjoy.</em>",
         visitDesc: "Welcome to Finca Don Porfirio, where every cup comes with a piece of Mexico City.",
-        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "A quick note for your visit",
+        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "Information for your visit",
+        visitWelcome: "Hello and welcome to Finca Don Porfirio. Here is some important information for your visit.",
         ruleStay: "Maximum stay is 30 minutes starting once your complete order arrives at your table.",
-        ruleBar: "We assign a table first; our servers will let you know when it is your turn to sit at the bar facing Bellas Artes.",
+        ruleBar: "We will first assign you a table. Our waitstaff will take your order for the bar and let you know when it is your turn to move over and sit at the bar.",
         ruleUsd: "✦ Dollars are received · Se reciben dólares",
         menuEyebrow: "Made to be savored", menuTitle: "The <em>finca menu.</em>",
         menuPdf: "View or download the full menu PDF ↗",
         listEyebrow: "Your personal list", listTitle: "Saved cravings",
         listNote: "Save favorites during your visit. This list is for reference and does not submit an order.",
-        viewOverlay: "The view from here", viewEyebrow: "A table with a view",
-        viewTitle: "Coffee tastes better <em>with this view.</em>",
-        viewDesc: "The dome of Bellas Artes, a warm cup in hand, and the city at your feet. Some moments deserve to be shared.",
-        ratingBadge: "Featured on Google Maps · 7,000+ reviews",
+        viewOverlay: "From our bakery", viewEyebrow: "From our kitchen",
+        viewTitle: "Bread and coffee, made to <em>be savored.</em>",
+        viewDesc: "Discover the finca's daily bread, desserts, and drinks, made to accompany your visit.",
+        galleryEyebrow: "From our kitchen",
+        galleryTitle: "Dishes, desserts, and fresh bread",
+        galleryDish: "A dish from the finca",
+        galleryDessert: "House desserts",
+        galleryBread: "Bread of the day",
+        ratingBadge: "See current reviews and rating on Google Maps",
         revHeading: "Coffee with CDMX's most iconic view",
+        reviewsEmpty: "No reviews have been added to this gallery yet. Check current reviews or share yours on Google Maps.",
         swipeHint: "Swipe with your finger or use the dots",
         addReviewBtn: "Leave a review on Google Maps ↗",
         directionsBtn: "Get directions on Google Maps ↗"
@@ -1011,11 +1110,18 @@
     }
 
     function renderReviews() {
+      if (REVIEWS.length === 0) {
+        carouselEl.innerHTML = `<p class="review-empty">${I18N[lang].reviewsEmpty}</p>`;
+        dotsEl.innerHTML = "";
+        document.getElementById("toggleAutoBtn").hidden = true;
+        return;
+      }
+
+      document.getElementById("toggleAutoBtn").hidden = REVIEWS.length < 2;
       carouselEl.innerHTML = REVIEWS.map((r) => `
         <article class="review-slide">
-          <img src="${r.img}" alt="${r.author}" />
+          ${r.img ? `<img src="${r.img}" alt="${r.imageAlt || r.author}" />` : ""}
           <div class="review-body">
-            <div class="stars">★★★★★</div>
             <p class="review-quote">${r[lang]}</p>
             <div class="review-author">${r.author}</div>
           </div>
