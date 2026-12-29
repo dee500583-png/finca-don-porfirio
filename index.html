@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finca Don Porfirio · Cafetería | Bellas Artes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-2: #F3EBD9;
+      --surface: #FFFDF8;
+      --espresso: #231812;
+      --espresso-soft: #4B372B;
+      --gold: #B68D40;
+      --gold-bright: #D4AF5A;
+      --border: rgba(182, 141, 64, 0.34);
+      --shadow: 0 14px 36px rgba(35, 24, 18, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Cinta superior animada */
+    .marquee-top {
+      background: var(--espresso);
+      color: var(--bg-2);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(212, 175, 90, 0.35);
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 28px;
+      animation: marquee 24s linear infinite;
+    }
+    .marquee-track span { color: var(--gold-bright); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.05rem;
+      animation: slowPulse 4s ease-in-out infinite;
+    }
+    @keyframes slowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(182, 141, 64, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(182, 141, 64, 0); }
+    }
+    .brand-name { font-weight: 700; letter-spacing: 0.08em; font-size: 0.85rem; }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--espresso-soft);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--espresso-soft);
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--espresso);
+      color: var(--bg-2);
+    }
+    .btn-nav {
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      color: var(--espresso);
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    .btn-nav:hover { background: var(--gold); color: var(--surface); }
+
+    /* Hero editorial */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 78vh;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-left {
+      padding: 44px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .logo-frame {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .logo-upload-label {
+      font-size: 0.74rem;
+      color: var(--gold);
+      text-decoration: underline;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.03;
+      font-weight: 600;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .cta-gold {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      background: linear-gradient(135deg, var(--gold), #9A732C);
+      color: var(--surface);
+      text-decoration: none;
+      padding: 14px 24px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .cta-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 3.8s infinite;
+    }
+    @keyframes shimmer {
+      0%, 70% { transform: translateX(-120%); }
+      100% { transform: translateX(160%); }
+    }
+    .cta-gold:hover { transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      background: #2c1e16;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+    .hero-caption {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(35, 24, 18, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--bg-2);
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+    }
+
+    /* Secciones generales */
+    .container { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Bienvenida / Reglas */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; margin-bottom: 14px; }
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    .detail-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .detail-row {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row:last-of-type { border-bottom: none; }
+    .detail-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid; place-items: center; color: var(--gold); flex-shrink: 0;
+    }
+
+    /* Menú */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso-soft);
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--espresso);
+      color: var(--bg-2);
+      border-color: var(--espresso);
+    }
+    .menu-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 28px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(182, 141, 64, 0.2);
+    }
+    .menu-item h3 { font-size: 1.3rem; font-weight: 600; }
+    .menu-item p { font-size: 0.83rem; color: var(--espresso-soft); }
+    .menu-price { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-top: 2px; }
+    .add-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .add-btn:hover { background: var(--gold); color: var(--surface); }
+    .add-btn.pop { transform: scale(1.22); }
+
+    /* Lista personal */
+    .wishlist-box {
+      margin-top: 24px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .wishlist-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chip button { border: none; background: none; cursor: pointer; font-weight: 700; color: var(--espresso); }
+
+    /* Vista + Reseñas Google Maps (carrusel swipe + autoplay) */
+    .view-feature {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .view-photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 410px;
+      box-shadow: var(--shadow);
+      background: #2c1e16;
+    }
+    .view-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+    }
+    .view-photo-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px;
+      background: linear-gradient(transparent, rgba(24, 16, 12, 0.88));
+      color: var(--bg-2);
+    }
+
+    .reviews-shell {
+      background: var(--espresso);
+      color: var(--bg);
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid rgba(212, 175, 90, 0.35);
+      box-shadow: var(--shadow);
+    }
+    .reviews-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pill-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 90, 0.14);
+      border: 1px solid rgba(212, 175, 90, 0.45);
+      color: #F3EBD9;
+      font-size: 0.84rem;
+    }
+    .carousel-viewport {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .carousel-viewport::-webkit-scrollbar { display: none; }
+    .review-slide {
+      flex: 0 0 calc(50% - 8px);
+      scroll-snap-align: start;
+      background: #2F2119;
+      border: 1px solid rgba(212, 175, 90, 0.32);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .review-slide img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #1d130e;
+    }
+    .review-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .stars { color: var(--gold-bright); letter-spacing: 2px; }
+    .review-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: #FAF6EE; }
+    .review-author { font-size: 0.82rem; color: #D8CBB4; margin-top: auto; }
+
+    .carousel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px; border: none;
+      background: rgba(250, 246, 238, 0.3); cursor: pointer;
+    }
+    .dot.active { width: 24px; background: var(--gold-bright); }
+    .btn-ghost-light {
+      border: 1px solid var(--gold-bright);
+      background: transparent;
+      color: var(--bg-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .maps-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn-maps-primary {
+      background: var(--gold-bright);
+      color: var(--espresso);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: 10px;
+    }
+    .btn-maps-secondary {
+      border: 1px solid rgba(250, 246, 238, 0.35);
+      color: var(--bg-2);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #170F0B;
+      color: #CBBFA9;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.84rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .hero, .visit-grid, .view-feature, .menu-grid { grid-template-columns: 1fr; }
+      .review-slide { flex: 0 0 100%; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee-top">
+    <div class="marquee-track">
+      <span>FINCA ※ DON PORFIRIO®</span> · PALACIO DE BELLAS ARTES · <span>CAFÉ DE ESPECIALIDAD</span> · PAN DEL DÍA · <span>SE RECIBEN DÓLARES</span> ·
+      <span>FINCA ※ DON PORFIRIO®</span> · PALACIO DE BELLAS ARTES · <span>CAFÉ DE ESPECIALIDAD</span> · PAN DEL DÍA · <span>SE RECIBEN DÓLARES</span> ·
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-badge">FDP</div>
+        <div>
+          <div class="brand-name">FINCA ※ DON PORFIRIO®</div>
+          <div class="brand-sub">Cafetería · CDMX</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#visita" data-i18n="navVisit">Nuestra finca</a>
+        <a href="#menu" data-i18n="navMenu">Menú</a>
+        <a href="#vista-resenas" data-i18n="navView">La vista</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" id="btnES" class="active">ES</button>
+          <button type="button" id="btnEN">EN</button>
+        </div>
+        <a class="btn-nav" href="#menu" data-i18n="navCta">Ver menú</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="logo-frame" id="logoBox">
+          <img id="logoImg" src="logo-porfirio.png" alt="Logo Finca Don Porfirio" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+          <div id="logoFallback" style="display:none;">
+            <div class="serif" style="font-size:1.35rem;font-weight:700;color:var(--gold);">FINCA ※ DON</div>
+            <div class="serif" style="font-size:1.25rem;font-weight:700;">PORFIRIO®</div>
+            <div style="font-size:0.65rem;letter-spacing:0.18em;color:var(--espresso-soft);">CAFETERÍA</div>
+          </div>
+        </div>
+        <label class="logo-upload-label" for="logoInput" data-i18n="uploadLogo">Subir logo PNG local (vista previa)</label>
+        <input id="logoInput" type="file" accept="image/*" hidden />
+
+        <div class="hero-kicker" data-i18n="heroKicker">Centro Histórico · Ciudad de México</div>
+        <h1 data-i18n-html="heroTitle">Café con una <em>vista inolvidable</em></h1>
+        <p style="color:var(--espresso-soft);" data-i18n="heroDesc">
+          Espresso, bebidas de cacao, nubes con foam y pan horneado en lotes pequeños frente al Palacio de Bellas Artes.
+        </p>
+        <a class="cta-gold" href="#menu" data-i18n="heroCta">Explorar menú ↓</a>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
+          alt="Café y vista clásica"
+        />
+        <div class="hero-caption" data-i18n="heroCaption">Una vista para recordar · Bellas Artes</div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="visita">
+      <div class="visit-grid">
+        <div>
+          <div class="eyebrow" data-i18n="visitEyebrow">Estás en tu casa</div>
+          <h2 class="section-title" data-i18n-html="visitTitle">Un momento para <em>disfrutar.</em></h2>
+          <p style="color:var(--espresso-soft);" data-i18n="visitDesc">
+            Bienvenidos a Finca Don Porfirio, donde cada taza viene acompañada de un pedacito de la Ciudad de México.
+          </p>
+        </div>
+
+        <div class="detail-card">
+          <div class="eyebrow" data-i18n="cardEyebrow">Finca ※ Don Porfirio</div>
+          <h3 class="serif" style="font-size:2rem;margin-bottom:8px;" data-i18n="cardTitle">Un detalle para tu visita</h3>
+
+          <div class="detail-row">
+            <div class="detail-icon">⏱</div>
+            <p data-i18n="ruleStay">
+              Tu estancia máxima es de 30 minutos a partir de que tu orden completa llega a la mesa.
+            </p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">✦</div>
+            <p data-i18n="ruleBar">
+              Primero te asignamos una mesa; nuestro equipo de meseros te avisará cuando sea tu turno de pasar a la barra con vista a Bellas Artes.
+            </p>
+          </div>
+          <div class="eyebrow" style="margin-top:14px;margin-bottom:0;" data-i18n="ruleUsd">
+            ✦ Se reciben dólares · Dollars are received
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="menu">
+      <div class="eyebrow" data-i18n="menuEyebrow">Hecho para disfrutarse</div>
+      <h2 class="section-title" data-i18n-html="menuTitle">Un poquito de <em>la finca.</em></h2>
+
+      <div class="tabs" id="menuTabs"></div>
+      <div class="menu-panel">
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+
+      <div class="wishlist-box">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;" data-i18n="listEyebrow">Tu lista personal</div>
+          <strong class="serif" style="font-size:1.5rem;"><span data-i18n="listTitle">Tus antojos para después</span> (<span id="wishCount">0</span>)</strong>
+          <p style="font-size:0.84rem;color:var(--espresso-soft);" data-i18n="listNote">
+            Guarda tus favoritos durante esta visita. Esta lista es de referencia y no envía un pedido automático.
+          </p>
+        </div>
+        <div class="wishlist-items" id="wishChips"></div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="vista-resenas">
+      <div class="view-feature">
+        <div class="view-photo-card">
+          <img
+            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80"
+            alt="Vista panorámica con café"
+          />
+          <div class="view-photo-overlay">
+            <div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright);">Ciudad de México</div>
+            <div class="serif" style="font-size:2rem;" data-i18n="viewOverlay">La vista desde aquí</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow" data-i18n="viewEyebrow">Una mesa con vista</div>
+          <h2 class="section-title" data-i18n-html="viewTitle">El café sabe mejor <em>con esta vista.</em></h2>
+          <p style="color:var(--espresso-soft);" data-i18n="viewDesc">
+            La cúpula de Bellas Artes, una taza entre las manos y la ciudad a tus pies. Hay momentos que merecen compartirse.
+          </p>
+        </div>
+      </div>
+
+      <div class="reviews-shell">
+        <div class="reviews-top">
+          <div>
+            <div class="pill-rating">G <strong data-i18n="ratingBadge">Calificación destacada en Google Maps · 7,000+ reseñas</strong></div>
+            <h3 class="serif" style="font-size:2rem;margin-top:10px;color:#FAF6EE;" data-i18n="revHeading">
+              El café con la vista más icónica de la CDMX
+            </h3>
+          </div>
+          <button type="button" class="btn-ghost-light" id="toggleAutoBtn">Auto: ON (5s)</button>
+        </div>
+
+        <div class="carousel-viewport" id="reviewCarousel"></div>
+
+        <div class="carousel-bar">
+          <div class="dots" id="reviewDots"></div>
+          <div style="font-size:0.8rem;color:#D8CBB4;" data-i18n="swipeHint">Desliza con el dedo o usa los puntos</div>
+        </div>
+
+        <div class="maps-actions">
+          <a
+            class="btn-maps-primary"
+            href="https://www.google.com/maps/place/Finca+Don+Porfirio/@19.4341174,-99.1414952,21z/data=!4m6!3m5!1s0x85d1f92b3f1338d1:0xf232e2e9baaf2afa!8m2!3d19.4340352!4d-99.1415724!16s%2Fg%2F11c60mxj50?hl=es&entry=ttu"
+            target="_blank"
+            rel="noopener"
+            data-i18n="addReviewBtn"
+          >
+            Añadir tu reseña en Google Maps ↗
+          </a>
+          <a
+            class="btn-maps-secondary"
+            href="https://www.google.com/maps/dir/?api=1&destination=19.4340352,-99.1415724"
+            target="_blank"
+            rel="noopener"
+            data-i18n="directionsBtn"
+          >
+            Cómo llegar en Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    FINCA ※ DON PORFIRIO® · Palacio de Bellas Artes, Centro Histórico, CDMX · Demo interactiva de menú
+  </footer>
+
+  <script>
+    const MENU = {
+      espresso: {
+        label: { es: "Máquina espresso", en: "Espresso bar" },
+        items: [
+          { name: "Espresso", desc: { es: "Extracción clásica", en: "Classic shot" }, price: "$48 / $59" },
+          { name: "Americano", desc: { es: "Tamaños variados", en: "Assorted sizes" }, price: "$48–$64" },
+          { name: "Macchiato", desc: { es: "Con espuma ligera", en: "Light foam" }, price: "$49 / $60" },
+          { name: "Latte", desc: { es: "Leche vaporizada", en: "Steamed milk" }, price: "$64–$85" },
+          { name: "Flat White · 6 oz", desc: { es: "Microespuma sedosa", en: "Velvety microfoam" }, price: "$55" },
+          { name: "Capuccino", desc: { es: "Clásico de la casa", en: "House classic" }, price: "$64–$85" },
+          { name: "Carajillo", desc: { es: "Café y licor", en: "Coffee & liqueur" }, price: "$185" },
+          { name: "Espresso Tonic", desc: { es: "Refrescante cítrico", en: "Citrus tonic" }, price: "$85" }
+        ]
+      },
+      nubes: {
+        label: { es: "Nubes", en: "Cloud drinks" },
+        items: [
+          { name: "Nube Latte", desc: { es: "Café dulce + foam", en: "Sweet coffee + foam" }, price: "$75" },
+          { name: "Pistache Latte", desc: { es: "Con foam de pistache", en: "Pistachio foam" }, price: "$85" },
+          { name: "Horchata melón", desc: { es: "Avena, melón y foam", en: "Oat, melon & foam" }, price: "$85" },
+          { name: "Nube matcha", desc: { es: "Matcha frío + foam", en: "Iced matcha + foam" }, price: "$80" }
+        ]
+      },
+      cacao: {
+        label: { es: "Especialidades y cacao", en: "Cacao & specials" },
+        items: [
+          { name: "Mazapán Latte", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Molinillo de Oaxaca", desc: { es: "Tradición cacaotera", en: "Oaxacan cacao" }, price: "$73–$97" },
+          { name: "Xocóatl", desc: { es: "Cacao especiado", en: "Spiced cacao" }, price: "$75–$97" },
+          { name: "Rompolate", desc: { es: "Especialidad de temporada", en: "Seasonal special" }, price: "$120–$145" }
+        ]
+      },
+      platillos: {
+        label: { es: "Platillos y pan", en: "Plates & bakery" },
+        items: [
+          { name: "Ciabatta Burrata", desc: { es: "Pan artesanal", en: "Artisan bread" }, price: "$185" },
+          { name: "Baguette Don Porfirio", desc: { es: "Especialidad de la casa", en: "House signature" }, price: "$175" },
+          { name: "Croissant jamón con queso", desc: { es: "Horneado al día", en: "Baked daily" }, price: "$135" },
+          { name: "Pan dulce del día", desc: { es: "Rol, concha o chocolatín", en: "Daily pastry" }, price: "$65" }
+        ]
+      }
+    };
+
+    const REVIEWS = [
+      {
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+        author: "Mariana R. · Google Maps",
+        es: "“Vale totalmente la pena esperar tu turno en la barra. El café con la cúpula de Bellas Artes de fondo es espectacular.”",
+        en: "“Worth waiting for your turn at the bar. Coffee with the Bellas Artes dome behind you is unforgettable.”"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+        author: "David L. · Local Guide",
+        es: "“Excelente ambiente y rotación ágil de 30 minutos para que todos alcancen vista a Bellas Artes.”",
+        en: "“Great coffee and unbeatable view of Bellas Artes. The 30-minute bar rotation keeps things moving.”"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+        author: "Sofía M. · Google Maps",
+        es: "“Pan dulce recién horneado y bebidas frías ideales después de recorrer el Centro Histórico.”",
+        en: "“Freshly baked pastries and iced drinks—ideal after exploring Historic Center.”"
+      }
+    ];
+
+    const I18N = {
+      es: {
+        navVisit: "Nuestra finca", navMenu: "Menú", navView: "La vista", navCta: "Ver menú",
+        uploadLogo: "Subir logo PNG local (vista previa)",
+        heroKicker: "Centro Histórico · Ciudad de México",
+        heroTitle: "Café con una <em>vista inolvidable</em>",
+        heroDesc: "Espresso, bebidas de cacao, nubes con foam y pan horneado en lotes pequeños frente al Palacio de Bellas Artes.",
+        heroCta: "Explorar menú ↓",
+        heroCaption: "Una vista para recordar · Bellas Artes",
+        visitEyebrow: "Estás en tu casa", visitTitle: "Un momento para <em>disfrutar.</em>",
+        visitDesc: "Bienvenidos a Finca Don Porfirio, donde cada taza viene acompañada de un pedacito de la Ciudad de México.",
+        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "Un detalle para tu visita",
+        ruleStay: "Tu estancia máxima es de 30 minutos a partir de que tu orden completa llega a la mesa.",
+        ruleBar: "Primero te asignamos una mesa; nuestro equipo de meseros te avisará cuando sea tu turno de pasar a la barra con vista a Bellas Artes.",
+        ruleUsd: "✦ Se reciben dólares · Dollars are received",
+        menuEyebrow: "Hecho para disfrutarse", menuTitle: "Un poquito de <em>la finca.</em>",
+        listEyebrow: "Tu lista personal", listTitle: "Tus antojos para después",
+        listNote: "Guarda tus favoritos durante esta visita. Esta lista es de referencia y no envía un pedido automático.",
+        viewOverlay: "La vista desde aquí", viewEyebrow: "Una mesa con vista",
+        viewTitle: "El café sabe mejor <em>con esta vista.</em>",
+        viewDesc: "La cúpula de Bellas Artes, una taza entre las manos y la ciudad a tus pies. Hay momentos que merecen compartirse.",
+        ratingBadge: "Calificación destacada en Google Maps · 7,000+ reseñas",
+        revHeading: "El café con la vista más icónica de la CDMX",
+        swipeHint: "Desliza con el dedo o usa los puntos",
+        addReviewBtn: "Añadir tu reseña en Google Maps ↗",
+        directionsBtn: "Cómo llegar en Google Maps ↗"
+      },
+      en: {
+        navVisit: "Our finca", navMenu: "Menu", navView: "The view", navCta: "See menu",
+        uploadLogo: "Upload local PNG logo (preview)",
+        heroKicker: "Historic Center · Mexico City",
+        heroTitle: "Coffee with an <em>unforgettable view</em>",
+        heroDesc: "Espresso, cacao drinks, cloud foam beverages, and small-batch pastries facing Palacio de Bellas Artes.",
+        heroCta: "Explore menu ↓",
+        heroCaption: "A view to remember · Bellas Artes",
+        visitEyebrow: "Make yourself at home", visitTitle: "A moment to <em>enjoy.</em>",
+        visitDesc: "Welcome to Finca Don Porfirio, where every cup comes with a piece of Mexico City.",
+        cardEyebrow: "Finca ※ Don Porfirio", cardTitle: "A quick note for your visit",
+        ruleStay: "Maximum stay is 30 minutes starting once your complete order arrives at your table.",
+        ruleBar: "We assign a table first; our servers will let you know when it is your turn to sit at the bar facing Bellas Artes.",
+        ruleUsd: "✦ Dollars are received · Se reciben dólares",
+        menuEyebrow: "Made to be savored", menuTitle: "A taste of <em>the finca.</em>",
+        listEyebrow: "Your personal list", listTitle: "Saved cravings",
+        listNote: "Save favorites during your visit. This list is for reference and does not submit an order.",
+        viewOverlay: "The view from here", viewEyebrow: "A table with a view",
+        viewTitle: "Coffee tastes better <em>with this view.</em>",
+        viewDesc: "The dome of Bellas Artes, a warm cup in hand, and the city at your feet. Some moments deserve to be shared.",
+        ratingBadge: "Featured on Google Maps · 7,000+ reviews",
+        revHeading: "Coffee with CDMX's most iconic view",
+        swipeHint: "Swipe with your finger or use the dots",
+        addReviewBtn: "Leave a review on Google Maps ↗",
+        directionsBtn: "Get directions on Google Maps ↗"
+      }
+    };
+
+    let lang = "es";
+    let activeTab = "espresso";
+    let wish = [];
+    let slideIdx = 0;
+    let autoPlay = true;
+
+    const tabsEl = document.getElementById("menuTabs");
+    const gridEl = document.getElementById("menuGrid");
+    const wishCountEl = document.getElementById("wishCount");
+    const wishChipsEl = document.getElementById("wishChips");
+    const carouselEl = document.getElementById("reviewCarousel");
+    const dotsEl = document.getElementById("reviewDots");
+
+    function renderTabs() {
+      tabsEl.innerHTML = Object.entries(MENU).map(([key, val]) => `
+        <button type="button" class="tab-btn ${key === activeTab ? "active" : ""}" data-key="${key}">
+          ${val.label[lang]}
+        </button>
+      `).join("");
+      tabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.key;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const items = MENU[activeTab].items;
+      gridEl.innerHTML = items.map((item) => `
+        <div class="menu-item">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.desc[lang]}</p>
+            <div class="menu-price">${item.price}</div>
+          </div>
+          <button type="button" class="add-btn" data-name="${item.name}" aria-label="Agregar ${item.name}">+</button>
+        </div>
+      `).join("");
+
+      gridEl.querySelectorAll(".add-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.add("pop");
+          setTimeout(() => btn.classList.remove("pop"), 220);
+          if (!wish.includes(btn.dataset.name)) wish.push(btn.dataset.name);
+          renderWish();
+        });
+      });
+    }
+
+    function renderWish() {
+      wishCountEl.textContent = String(wish.length);
+      wishChipsEl.innerHTML = wish.map((name) => `
+        <span class="chip">${name} <button type="button" data-del="${name}">×</button></span>
+      `).join("");
+      wishChipsEl.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          wish = wish.filter((x) => x !== b.dataset.del);
+          renderWish();
+        });
+      });
+    }
+
+    function renderReviews() {
+      carouselEl.innerHTML = REVIEWS.map((r) => `
+        <article class="review-slide">
+          <img src="${r.img}" alt="${r.author}" />
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <p class="review-quote">${r[lang]}</p>
+            <div class="review-author">${r.author}</div>
+          </div>
+        </article>
+      `).join("");
+
+      dotsEl.innerHTML = REVIEWS.map((_, i) => `
+        <button type="button" class="dot ${i === slideIdx ? "active" : ""}" data-i="${i}" aria-label="Reseña ${i + 1}"></button>
+      `).join("");
+      dotsEl.querySelectorAll(".dot").forEach((d) => {
+        d.addEventListener("click", () => goSlide(Number(d.dataset.i)));
+      });
+    }
+
+    function goSlide(i) {
+      slideIdx = (i + REVIEWS.length) % REVIEWS.length;
+      const step = carouselEl.querySelector(".review-slide")?.clientWidth || carouselEl.clientWidth;
+      carouselEl.scrollTo({ left: slideIdx * (step + 16), behavior: "smooth" });
+      dotsEl.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === slideIdx));
+    }
+
+    function applyLang() {
+      const t = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (t[key]) el.innerHTML = t[key];
+      });
+      document.getElementById("btnES").classList.toggle("active", lang === "es");
+      document.getElementById("btnEN").classList.toggle("active", lang === "en");
+      renderTabs();
+      renderMenu();
+      renderReviews();
+    }
+
+    document.getElementById("btnES").addEventListener("click", () => { lang = "es"; applyLang(); });
+    document.getElementById("btnEN").addEventListener("click", () => { lang = "en"; applyLang(); });
+
+    document.getElementById("logoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById("logoImg");
+      img.src = url;
+      img.style.display = "block";
+      document.getElementById("logoFallback").style.display = "none";
+    });
+
+    const autoBtn = document.getElementById("toggleAutoBtn");
+    autoBtn.addEventListener("click", () => {
+      autoPlay = !autoPlay;
+      autoBtn.textContent = autoPlay ? "Auto: ON (5s)" : "Auto: OFF";
+    });
+
+    setInterval(() => {
+      if (autoPlay && REVIEWS.length > 1) goSlide(slideIdx + 1);
+    }, 5000);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    applyLang();
+    renderWish();
+  </script>
+</body>
+</html>
