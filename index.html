@@ -171,33 +171,17 @@
       animation: fadeUp 0.8s ease both;
     }
     .logo-frame {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: var(--surface);
+      width: 220px;
+      max-width: 100%;
+      height: 250px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 12px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
     }
     .logo-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 50%;
-    }
-    .logo-upload-label {
-      font-size: 0.74rem;
-      color: var(--gold);
-      text-decoration: underline;
-      cursor: pointer;
-      width: fit-content;
     }
     .hero h1 {
       font-size: clamp(2.4rem, 4.5vw, 3.8rem);
@@ -350,6 +334,17 @@
       border: 1px solid var(--border);
       padding: 28px;
       box-shadow: var(--shadow);
+    }
+    .menu-pdf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--espresso);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
     }
     .menu-grid {
       display: grid;
@@ -591,15 +586,8 @@
     <section class="hero">
       <div class="hero-left">
         <div class="logo-frame" id="logoBox">
-          <img id="logoImg" src="logo-porfirio.png" alt="Logo Finca Don Porfirio" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
-          <div id="logoFallback" style="display:none;">
-            <div class="serif" style="font-size:1.35rem;font-weight:700;color:var(--gold);">FINCA ※ DON</div>
-            <div class="serif" style="font-size:1.25rem;font-weight:700;">PORFIRIO®</div>
-            <div style="font-size:0.65rem;letter-spacing:0.18em;color:var(--espresso-soft);">CAFETERÍA</div>
-          </div>
+          <img id="logoImg" src="assets/logo-finca-don-porfirio.png" alt="Logo Finca Don Porfirio Cafetería" />
         </div>
-        <label class="logo-upload-label" for="logoInput" data-i18n="uploadLogo">Subir logo PNG local (vista previa)</label>
-        <input id="logoInput" type="file" accept="image/*" hidden />
 
         <div class="hero-kicker" data-i18n="heroKicker">Centro Histórico · Ciudad de México</div>
         <h1 data-i18n-html="heroTitle">Café con una <em>vista inolvidable</em></h1>
@@ -653,10 +641,13 @@
 
     <section class="container reveal" id="menu">
       <div class="eyebrow" data-i18n="menuEyebrow">Hecho para disfrutarse</div>
-      <h2 class="section-title" data-i18n-html="menuTitle">Un poquito de <em>la finca.</em></h2>
+      <h2 class="section-title" data-i18n-html="menuTitle">El menú de <em>la finca.</em></h2>
 
       <div class="tabs" id="menuTabs"></div>
       <div class="menu-panel">
+        <a class="menu-pdf-link" href="assets/menu-finca-don-porfirio.pdf" target="_blank" rel="noopener" data-i18n="menuPdf">
+          Consultar o descargar el menú completo en PDF ↗
+        </a>
         <div class="menu-grid" id="menuGrid"></div>
       </div>
 
@@ -737,7 +728,7 @@
   </main>
 
   <footer>
-    FINCA ※ DON PORFIRIO® · Palacio de Bellas Artes, Centro Histórico, CDMX · Demo interactiva de menú
+    FINCA ※ DON PORFIRIO® · Palacio de Bellas Artes, Centro Histórico, CDMX · Menú digital
   </footer>
 
   <script>
@@ -745,41 +736,136 @@
       espresso: {
         label: { es: "Máquina espresso", en: "Espresso bar" },
         items: [
-          { name: "Espresso", desc: { es: "Extracción clásica", en: "Classic shot" }, price: "$48 / $59" },
-          { name: "Americano", desc: { es: "Tamaños variados", en: "Assorted sizes" }, price: "$48–$64" },
-          { name: "Macchiato", desc: { es: "Con espuma ligera", en: "Light foam" }, price: "$49 / $60" },
-          { name: "Latte", desc: { es: "Leche vaporizada", en: "Steamed milk" }, price: "$64–$85" },
-          { name: "Flat White · 6 oz", desc: { es: "Microespuma sedosa", en: "Velvety microfoam" }, price: "$55" },
-          { name: "Capuccino", desc: { es: "Clásico de la casa", en: "House classic" }, price: "$64–$85" },
-          { name: "Carajillo", desc: { es: "Café y licor", en: "Coffee & liqueur" }, price: "$185" },
-          { name: "Espresso Tonic", desc: { es: "Refrescante cítrico", en: "Citrus tonic" }, price: "$85" }
-        ]
-      },
-      nubes: {
-        label: { es: "Nubes", en: "Cloud drinks" },
-        items: [
-          { name: "Nube Latte", desc: { es: "Café dulce + foam", en: "Sweet coffee + foam" }, price: "$75" },
-          { name: "Pistache Latte", desc: { es: "Con foam de pistache", en: "Pistachio foam" }, price: "$85" },
-          { name: "Horchata melón", desc: { es: "Avena, melón y foam", en: "Oat, melon & foam" }, price: "$85" },
-          { name: "Nube matcha", desc: { es: "Matcha frío + foam", en: "Iced matcha + foam" }, price: "$80" }
+          { name: "Espresso", desc: { es: "Caliente $48 · $59 | Frío $59", en: "Hot $48 · $59 | Iced $59" }, price: "$48–$59" },
+          { name: "Americano", desc: { es: "Caliente $48 · $55 | Frío $60 · $62 · $64", en: "Hot $48 · $55 | Iced $60 · $62 · $64" }, price: "$48–$64" },
+          { name: "Macchiato", desc: { es: "Caliente $49 · $60", en: "Hot $49 · $60" }, price: "$49–$60" },
+          { name: "Latte", desc: { es: "Caliente $64 · $74 | Frío $65 · $75 · $85", en: "Hot $64 · $74 | Iced $65 · $75 · $85" }, price: "$64–$85" },
+          { name: "Flat White (6 oz)", desc: { es: "Caliente", en: "Hot" }, price: "$55" },
+          { name: "Capuccino", desc: { es: "Caliente $64 · $74 | Frío $65 · $75 · $85", en: "Hot $64 · $74 | Iced $65 · $75 · $85" }, price: "$64–$85" },
+          { name: "Moka", desc: { es: "Caliente $77 · $87 | Frío $79 · $89 · $99", en: "Hot $77 · $87 | Iced $79 · $89 · $99" }, price: "$77–$99" },
+          { name: "Lechero", desc: { es: "Caliente", en: "Hot" }, price: "$64 · $74" },
+          { name: "Carajillo", desc: { es: "Con licor · frío", en: "With liqueur · iced" }, price: "$185" },
+          { name: "Irlandés", desc: { es: "Con licor · caliente o frío", en: "With liqueur · hot or iced" }, price: "$185" },
+          { name: "Capuccino Licor", desc: { es: "Kahlúa o Bailey’s · caliente", en: "Kahlúa or Bailey’s · hot" }, price: "$185" },
+          { name: "Iced Latte Licor", desc: { es: "Kahlúa o Bailey’s · frío", en: "Kahlúa or Bailey’s · iced" }, price: "$185" },
+          { name: "Espresso Tonic", desc: { es: "Bebida fría", en: "Iced drink" }, price: "$85" }
         ]
       },
       cacao: {
-        label: { es: "Especialidades y cacao", en: "Cacao & specials" },
+        label: { es: "Especialidades y cacao", en: "Specialties & cacao" },
         items: [
-          { name: "Mazapán Latte", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
-          { name: "Molinillo de Oaxaca", desc: { es: "Tradición cacaotera", en: "Oaxacan cacao" }, price: "$73–$97" },
-          { name: "Xocóatl", desc: { es: "Cacao especiado", en: "Spiced cacao" }, price: "$75–$97" },
-          { name: "Rompolate", desc: { es: "Especialidad de temporada", en: "Seasonal special" }, price: "$120–$145" }
+          { name: "Mazapán Latte", desc: { es: "Caliente $73 · $83 | Frío $75 · $85 · $95 | Frappe $79 · $89 · $97", en: "Hot $73 · $83 | Iced $75 · $85 · $95 | Frappe $79 · $89 · $97" }, price: "$73–$97" },
+          { name: "Chai Latte", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Horchata", desc: { es: "Caliente, fría o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Horchata Cacao", desc: { es: "Caliente, fría o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Chocolate Blanco", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Matcha", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Taro Tea", desc: { es: "Caliente, frío o frappe", en: "Hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Mazapán Espresso", desc: { es: "Caliente $78 · $88 | Frío $80 · $87 · $97 | Frappe $82 · $88 · $99", en: "Hot $78 · $88 | Iced $80 · $87 · $97 | Frappe $82 · $88 · $99" }, price: "$78–$99" },
+          { name: "Rompolate", desc: { es: "Caliente $120 · $130 | Frío o frappe $125 · $135 · $145", en: "Hot $120 · $130 | Iced or frappe $125 · $135 · $145" }, price: "$120–$145" },
+          { name: "Molinillo de Oaxaca", desc: { es: "Bebida de cacao · caliente, fría o frappe", en: "Cacao drink · hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Xocóatl", desc: { es: "Bebida de cacao · caliente, fría o frappe", en: "Cacao drink · hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Tejate", desc: { es: "Bebida de cacao · fría", en: "Cacao drink · iced" }, price: "$75 · $85 · $95" },
+          { name: "Nissiaba Bupu", desc: { es: "Bebida de cacao · caliente, fría o frappe", en: "Cacao drink · hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Avena Cacao", desc: { es: "Bebida de cacao · caliente, fría o frappe", en: "Cacao drink · hot, iced or frappe" }, price: "$73–$97" },
+          { name: "Cacao Puro", desc: { es: "Caliente $73 · $83 | Frío $75 · $85 · $95", en: "Hot $73 · $83 | Iced $75 · $85 · $95" }, price: "$73–$95" }
+        ]
+      },
+      frias: {
+        label: { es: "Frappes y bebidas frías", en: "Frappes & cold drinks" },
+        items: [
+          { name: "Frappe Espresso", desc: { es: "Frío · también disponible Capuccino, Moka, Caramelo y Cookies & Cream", en: "Iced · also available: Cappuccino, Mocha, Caramel and Cookies & Cream" }, price: "$79 · $89 · $97" },
+          { name: "Frappe de frutas mixtas", desc: { es: "Máximo 2 frutas: manzana verde, cereza negra, coco, fresa, naranja, limón, mandarina, maracuyá, tamarindo, mango, piña colada, durazno y zarzamora", en: "Choose up to 2: green apple, black cherry, coconut, strawberry, orange, lemon, mandarin, passion fruit, tamarind, mango, piña colada, peach or blackberry" }, price: "$79 · $89 · $97" },
+          { name: "Frappe de frutas chamoyada", desc: { es: "1 fruta: fresa, naranja, limón, mandarina, maracuyá, tamarindo, mango, piña colada, coco, durazno o zarzamora", en: "Choose 1: strawberry, orange, lemon, mandarin, passion fruit, tamarind, mango, piña colada, coconut, peach or blackberry" }, price: "$79 · $89 · $97" },
+          { name: "Nube Latte", desc: { es: "Bebida fría + foam · café dulce", en: "Iced drink + foam · sweet coffee" }, price: "$75" },
+          { name: "Pistache Latte", desc: { es: "Bebida fría + foam de pistache", en: "Iced drink + pistachio foam" }, price: "$85" },
+          { name: "Horchata melón", desc: { es: "Leche de avena, melón y horchata de la casa + foam de melón", en: "Oat milk, melon and house horchata + melon foam" }, price: "$85" },
+          { name: "Nube taro", desc: { es: "Taro frío + foam de taro", en: "Iced taro + taro foam" }, price: "$80" },
+          { name: "Nube matcha", desc: { es: "Matcha frío + foam de matcha", en: "Iced matcha + matcha foam" }, price: "$80" },
+          { name: "Nube fresa", desc: { es: "Leche de fresa + foam de fresa", en: "Strawberry milk + strawberry foam" }, price: "$80" },
+          { name: "Soda Italiana", desc: { es: "Limón, cereza negra, fresa, naranja, maracuyá, mango o manzana verde", en: "Lemon, black cherry, strawberry, orange, passion fruit, mango or green apple" }, price: "$75" },
+          { name: "Jugos 16 oz", desc: { es: "Jugo", en: "Juice" }, price: "$75" },
+          { name: "Agua embotellada", desc: { es: "Agua", en: "Bottled water" }, price: "$35" },
+          { name: "Refrescos", desc: { es: "Refresco", en: "Soft drink" }, price: "$45" },
+          { name: "Peñafiel", desc: { es: "Agua mineral", en: "Sparkling water" }, price: "$38" },
+          { name: "Suero", desc: { es: "Adicional", en: "Add-on" }, price: "+ $20" },
+          { name: "Té", desc: { es: "Verde, negro, jazmín, menta, hierbabuena, manzanilla, frambuesa o limón-jengibre", en: "Green, black, jasmine, mint, spearmint, chamomile, raspberry or lemon-ginger" }, price: "Caliente $49 · $59 | Frío $63 · $67 · $71" },
+          { name: "Tisanas", desc: { es: "Fresa kiwi, guayaba, almendras, frutos de la pasión, manzana o arándano", en: "Strawberry kiwi, guava, almonds, passion fruit, apple or cranberry" }, price: "Caliente $50 · $60 | Frío $65 · $70 · $75" }
         ]
       },
       platillos: {
-        label: { es: "Platillos y pan", en: "Plates & bakery" },
+        label: { es: "Platillos", en: "Food" },
         items: [
-          { name: "Ciabatta Burrata", desc: { es: "Pan artesanal", en: "Artisan bread" }, price: "$185" },
-          { name: "Baguette Don Porfirio", desc: { es: "Especialidad de la casa", en: "House signature" }, price: "$175" },
-          { name: "Croissant jamón con queso", desc: { es: "Horneado al día", en: "Baked daily" }, price: "$135" },
-          { name: "Pan dulce del día", desc: { es: "Rol, concha o chocolatín", en: "Daily pastry" }, price: "$65" }
+          { name: "Ciabatta Burrata", desc: { es: "Platillo", en: "Food" }, price: "$185" },
+          { name: "Ciabatta 3 quesos", desc: { es: "Platillo", en: "Food" }, price: "$185" },
+          { name: "Baguette Don Porfirio", desc: { es: "Platillo", en: "Food" }, price: "$175" },
+          { name: "Baguette salami", desc: { es: "Platillo", en: "Food" }, price: "$155" },
+          { name: "Baguette chorizo", desc: { es: "Platillo", en: "Food" }, price: "$155" },
+          { name: "Baguette pavo", desc: { es: "Platillo", en: "Food" }, price: "$155" },
+          { name: "Croissant jamón con queso", desc: { es: "Platillo", en: "Food" }, price: "$135" },
+          { name: "Molletes tradicionales", desc: { es: "Platillo", en: "Food" }, price: "$135" },
+          { name: "Molletes salami", desc: { es: "Platillo", en: "Food" }, price: "$135" },
+          { name: "Molletes chorizo", desc: { es: "Platillo", en: "Food" }, price: "$135" },
+          { name: "Extra jamón", desc: { es: "Extra", en: "Extra" }, price: "$35" },
+          { name: "Extra jamón serrano", desc: { es: "Extra", en: "Extra" }, price: "$40" },
+          { name: "Extra manchego", desc: { es: "Extra", en: "Extra" }, price: "$35" },
+          { name: "Agua fresca: mango cremoso", desc: { es: "Agua fresca", en: "Fresh water" }, price: "$63" },
+          { name: "Agua fresca: melón jengibre", desc: { es: "Agua fresca", en: "Fresh water" }, price: "$55" },
+          { name: "Agua fresca: sandía y menta", desc: { es: "Agua fresca", en: "Fresh water" }, price: "$55" },
+          { name: "Agua fresca: tuna con limón", desc: { es: "Agua fresca", en: "Fresh water" }, price: "$55" }
+        ]
+      },
+      pan: {
+        label: { es: "Postres y pan", en: "Desserts & bread" },
+        items: [
+          { name: "Pastelería", desc: { es: "Cheesecake de zarzamora, cheesecake Oreo, mousse de Nutella, pastel de zanahoria, tarta de zarzamora, brownie o tarta de limón", en: "Blackberry or Oreo cheesecake, Nutella mousse, carrot cake, blackberry tart, brownie or lemon tart" }, price: "$85" },
+          { name: "Pan dulce del día", desc: { es: "Rol de canela, oreja de chocolate, croissant de almendra, rol New York, concha de chocolate, croissant de avellana o chocolatín. Horneamos en lotes pequeños; variedad sujeta a disponibilidad.", en: "Cinnamon roll, chocolate palmiers, almond croissant, New York roll, chocolate concha, hazelnut croissant or chocolatine. Baked in small batches; selection subject to availability." }, price: "$65" }
+        ]
+      },
+      noche: {
+        label: { es: "Menú 8 p. m. a cierre", en: "8 p.m. to closing" },
+        items: [
+          { name: "Mazapán Latte", desc: { es: "Menú nocturno · frío", en: "Evening menu · iced" }, price: "$75 · $85 · $95" },
+          { name: "Chai Latte", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Horchata", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Horchata Cacao", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Chocolate Blanco", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Matcha", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Taro Tea", desc: { es: "Menú nocturno", en: "Evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Rompolate", desc: { es: "Menú nocturno · frío", en: "Evening menu · iced" }, price: "$125 · $135 · $145" },
+          { name: "Molinillo de Oaxaca", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Xocóatl", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Tejate", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Nissiaba Bupu", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Avena Cacao", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Cacao Puro", desc: { es: "Bebida de cacao · menú nocturno", en: "Cacao drink · evening menu" }, price: "$75 · $85 · $95" },
+          { name: "Té", desc: { es: "Verde, negro, jazmín, menta, hierbabuena, manzanilla, frambuesa o limón-jengibre", en: "Green, black, jasmine, mint, spearmint, chamomile, raspberry or lemon-ginger" }, price: "Caliente $49 · $59 | Frío $63 · $67 · $71" },
+          { name: "Tisanas", desc: { es: "Fresa kiwi, guayaba, almendras, frutos de la pasión, manzana o arándano", en: "Strawberry kiwi, guava, almonds, passion fruit, apple or cranberry" }, price: "Caliente $50 · $60 | Frío $65 · $70 · $75" },
+          { name: "Soda Italiana", desc: { es: "Limón, cereza negra, fresa, naranja, maracuyá, mango o manzana verde", en: "Lemon, black cherry, strawberry, orange, passion fruit, mango or green apple" }, price: "$75" },
+          { name: "Jugos 16 oz", desc: { es: "Jugo", en: "Juice" }, price: "$75" },
+          { name: "Agua embotellada", desc: { es: "Agua", en: "Bottled water" }, price: "$35" },
+          { name: "Refrescos", desc: { es: "Refresco", en: "Soft drink" }, price: "$45" },
+          { name: "Peñafiel", desc: { es: "Agua mineral", en: "Sparkling water" }, price: "$38" },
+          { name: "Suero", desc: { es: "Adicional", en: "Add-on" }, price: "+ $20" },
+          { name: "Horchata melón", desc: { es: "Leche de avena, melón y horchata de la casa + foam de melón", en: "Oat milk, melon and house horchata + melon foam" }, price: "$85" },
+          { name: "Nube Latte", desc: { es: "Café dulce + foam", en: "Sweet coffee + foam" }, price: "$75" },
+          { name: "Pistache Latte", desc: { es: "Café dulce con pistache + foam de pistache", en: "Sweet pistachio coffee + pistachio foam" }, price: "$85" },
+          { name: "Nube taro", desc: { es: "Taro frío + foam de taro", en: "Iced taro + taro foam" }, price: "$80" },
+          { name: "Nube matcha", desc: { es: "Matcha frío + foam de matcha", en: "Iced matcha + matcha foam" }, price: "$80" },
+          { name: "Nube fresa", desc: { es: "Leche de fresa + foam de fresa", en: "Strawberry milk + strawberry foam" }, price: "$80" }
+        ]
+      },
+      extras: {
+        label: { es: "Extras para bebidas", en: "Drink extras" },
+        items: [
+          { name: "Carga de café", desc: { es: "Café", en: "Coffee" }, price: "$5" },
+          { name: "Carga de café descafeinado", desc: { es: "Café descafeinado", en: "Decaf coffee" }, price: "$10" },
+          { name: "Saborizante", desc: { es: "Avellana, Amaretto, Crema Irlandesa, Caramelo o Vainilla", en: "Hazelnut, Amaretto, Irish cream, Caramel or Vanilla" }, price: "$15" },
+          { name: "Leches", desc: { es: "Deslactosada $10 · Avena Oat-ly $25 · Avena $15 · Almendra $15 · Coco $15 · Entera y soya", en: "Lactose-free $10 · Oat-ly oat $25 · Oat $15 · Almond $15 · Coconut $15 · Whole and soy" }, price: "$10–$25" },
+          { name: "Crema batida", desc: { es: "Extra", en: "Extra" }, price: "$10" },
+          { name: "Foam dulce", desc: { es: "Vainilla, amaretto, chocolate, caramelo o crema irlandesa", en: "Vanilla, amaretto, chocolate, caramel or Irish cream" }, price: "$20" },
+          { name: "Foam natural", desc: { es: "Extra", en: "Extra" }, price: "$10" },
+          { name: "Licor", desc: { es: "Bailey’s, Kahlúa, Rompope o Licor del 43 · bebidas con licor, 1 oz", en: "Bailey’s, Kahlúa, Rompope or Licor 43 · alcoholic drinks, 1 oz" }, price: "$35" }
         ]
       }
     };
@@ -808,7 +894,6 @@
     const I18N = {
       es: {
         navVisit: "Nuestra finca", navMenu: "Menú", navView: "La vista", navCta: "Ver menú",
-        uploadLogo: "Subir logo PNG local (vista previa)",
         heroKicker: "Centro Histórico · Ciudad de México",
         heroTitle: "Café con una <em>vista inolvidable</em>",
         heroDesc: "Espresso, bebidas de cacao, nubes con foam y pan horneado en lotes pequeños frente al Palacio de Bellas Artes.",
@@ -820,7 +905,8 @@
         ruleStay: "Tu estancia máxima es de 30 minutos a partir de que tu orden completa llega a la mesa.",
         ruleBar: "Primero te asignamos una mesa; nuestro equipo de meseros te avisará cuando sea tu turno de pasar a la barra con vista a Bellas Artes.",
         ruleUsd: "✦ Se reciben dólares · Dollars are received",
-        menuEyebrow: "Hecho para disfrutarse", menuTitle: "Un poquito de <em>la finca.</em>",
+        menuEyebrow: "Hecho para disfrutarse", menuTitle: "El menú de <em>la finca.</em>",
+        menuPdf: "Consultar o descargar el menú completo en PDF ↗",
         listEyebrow: "Tu lista personal", listTitle: "Tus antojos para después",
         listNote: "Guarda tus favoritos durante esta visita. Esta lista es de referencia y no envía un pedido automático.",
         viewOverlay: "La vista desde aquí", viewEyebrow: "Una mesa con vista",
@@ -834,7 +920,6 @@
       },
       en: {
         navVisit: "Our finca", navMenu: "Menu", navView: "The view", navCta: "See menu",
-        uploadLogo: "Upload local PNG logo (preview)",
         heroKicker: "Historic Center · Mexico City",
         heroTitle: "Coffee with an <em>unforgettable view</em>",
         heroDesc: "Espresso, cacao drinks, cloud foam beverages, and small-batch pastries facing Palacio de Bellas Artes.",
@@ -846,7 +931,8 @@
         ruleStay: "Maximum stay is 30 minutes starting once your complete order arrives at your table.",
         ruleBar: "We assign a table first; our servers will let you know when it is your turn to sit at the bar facing Bellas Artes.",
         ruleUsd: "✦ Dollars are received · Se reciben dólares",
-        menuEyebrow: "Made to be savored", menuTitle: "A taste of <em>the finca.</em>",
+        menuEyebrow: "Made to be savored", menuTitle: "The <em>finca menu.</em>",
+        menuPdf: "View or download the full menu PDF ↗",
         listEyebrow: "Your personal list", listTitle: "Saved cravings",
         listNote: "Save favorites during your visit. This list is for reference and does not submit an order.",
         viewOverlay: "The view from here", viewEyebrow: "A table with a view",
@@ -895,7 +981,7 @@
           <div>
             <h3>${item.name}</h3>
             <p>${item.desc[lang]}</p>
-            <div class="menu-price">${item.price}</div>
+            ${item.price ? `<div class="menu-price">${item.price}</div>` : ""}
           </div>
           <button type="button" class="add-btn" data-name="${item.name}" aria-label="Agregar ${item.name}">+</button>
         </div>
@@ -970,16 +1056,6 @@
 
     document.getElementById("btnES").addEventListener("click", () => { lang = "es"; applyLang(); });
     document.getElementById("btnEN").addEventListener("click", () => { lang = "en"; applyLang(); });
-
-    document.getElementById("logoInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const img = document.getElementById("logoImg");
-      img.src = url;
-      img.style.display = "block";
-      document.getElementById("logoFallback").style.display = "none";
-    });
 
     const autoBtn = document.getElementById("toggleAutoBtn");
     autoBtn.addEventListener("click", () => {
